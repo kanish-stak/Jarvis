@@ -1,0 +1,37 @@
+import unittest
+from jarvis import jarvis
+
+class TestJarvis(unittest.TestCase):
+
+    def test_hello(self):
+        self.assertEqual(
+            jarvis("hello"),
+            "Hello! How can I assist you?"
+        )
+
+    def test_addition(self):
+        self.assertEqual(jarvis("calc 5 + 3"), "8.0")
+
+    def test_subtraction(self):
+        self.assertEqual(jarvis("calc 5 - 3"), "2.0")
+
+    def test_multiplication(self):
+        self.assertEqual(jarvis("calc 5 * 3"), "15.0")
+
+    def test_division(self):
+        self.assertEqual(jarvis("calc 10 / 2"), "5.0")
+
+    def test_zero_division(self):
+        self.assertEqual(
+            jarvis("calc 10 / 0"),
+            "Invalid calculation."
+        )
+
+    def test_unknown_command(self):
+        self.assertEqual(
+            jarvis("unknown"),
+            "Command not recognised."
+        )
+
+if __name__ == "__main__":
+    unittest.main()
